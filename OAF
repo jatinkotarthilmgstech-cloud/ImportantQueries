@@ -1,0 +1,14 @@
+OAF IMP CMD's
+1. Importer CMD
+UAT
+java oracle.jrad.tools.xml.importer.XMLImporter $JAVA_TOP/mict/oracle/apps/xxcs/project/profile/webui/ProjectProfilePG.xml -rootdir $JAVA_TOP -username apps -password UatApp#s23 -dbconnection "(DESCRIPTION=(FAILOVER=yes)(LOAD_BALANCE=yes)(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=172.18.161.127)(PORT=1521))(ADDRESS=(PROTOCOL=TCP)(HOST=172.18.161.128)(PORT=1521))(ADDRESS=(PROTOCOL=TCP)(HOST=172.18.161.129)(PORT=1521)))(CONNECT_DATA=(SERVICE_NAME=ebs_EBSUAT)))"
+
+DEV:
+java oracle.jrad.tools.xml.importer.XMLImporter $JAVA_TOP/xxcoc/oracle/apps/per/selfservice/webui/UploadDocReviewPG.xml -rootdir $JAVA_TOP -username apps -password Apps321 -dbconnection "(DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=ebsndevdb01.mannaicorp.com.qa)(PORT=1531))(CONNECT_DATA=(SERVICE_NAME=ebs_EBSDEV)))"
+
+2. Generate and register the custom JAR
+
+STEP1 : cd $JAVA_TOP
+STEP2 : zip -r customall.zip $JAVA_TOP/mict/oracle/apps/xxcs/project
+STEP3 : adjava oracle.apps.ad.jri.adjmx -areas $JAVA_TOP/customall.zip -outputFile $JAVA_TOP/customall.jar -jar $CONTEXT_NAME 1 CUST jarsigner
+STEP4 : adcgnjar (provide APPS USERNAME & PASSWORD)
